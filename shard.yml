@@ -1,0 +1,10 @@
+name: gitlab-scanner
+version: 0.1.0
+targets:
+  gitlab-scanner:
+    main: src/main.cr
+
+dependencies: {}
+
+crystal: ">= 1.10.0"
+license: GUZMIt

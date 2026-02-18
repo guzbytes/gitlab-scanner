@@ -1,0 +1,33 @@
+# rules.yml
+rules:
+  - name: "AWS Access Key ID"
+    regex: "(AKIA|ASIA)[0-9A-Z]{16}"
+    flags: "i"
+
+  - name: "AWS Secret Access Key (genérico) NOT USED - HIGH FALSE POSITIVE"
+    regex: "(?i)(aws)?.{0,20}(secret|access)?.{0,20}(key|token)?.{0,3}[:=].{0,3}([A-Za-z0-9/+=]{40})"
+    flags: "m"
+
+  - name: "Password asignación (eng/es)"
+    regex: "(?i)\\b(password|passwd|pwd|contraseña|clave)\\b\\s*[:=]\\s*([^\n\"']{6,})"
+    flags: "m"
+
+  - name: "Variables sensibles .env"
+    regex: "(?i)\\b(AUTH|SECRET|TOKEN|API[_-]?KEY|DB[_-]?PASS|MYSQL[_-]?PASSWORD|POSTGRES[_-]?PASSWORD)\\b\\s*[:=]\\s*([^\n\"']{6,})"
+    flags: "m"
+
+  - name: "Private Key PEM"
+    regex: "-----BEGIN (RSA|DSA|EC|OPENSSH)? ?PRIVATE KEY-----[\\s\\S]*?-----END (RSA|DSA|EC|OPENSSH)? ?PRIVATE KEY-----"
+    flags: "m"
+
+  - name: "GitLab Personal Access Token"
+    regex: "\\bglpat-[A-Za-z0-9_-]{20,}\\b"
+    flags: "i"
+
+  - name: "Slack token básico"
+    regex: "\\bxox[abp]-[A-Za-z0-9-]{10,}\\b"
+    flags: "i"
+
+  - name: "Google API Key"
+    regex: "\\bAIza[0-9A-Za-z\\-_]{35}\\b"
+    flags: "i"
